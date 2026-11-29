@@ -388,7 +388,10 @@
         <label for="upload-bg" class="btn-upload"><i class="fa-solid fa-image"></i> Ganti Background Login (Foto)</label>
       </div>
 
-      <h3 style="margin-bottom: 15px; font-size: 16px; color: var(--text-main);">Daftar Player (Sinkron Firebase)</h3>
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+        <h3 style="font-size: 16px; color: var(--text-main);">Daftar Player (Sinkron Firebase)</h3>
+        <div id="admin-total-players-badge" style="background: var(--primary); color: white; font-family: 'Orbitron'; font-size: 11px; font-weight: bold; padding: 5px 12px; border-radius: 12px;">Total: 0 Player</div>
+      </div>
       <div id="player-list"></div>
     </div>
   </div>
@@ -934,7 +937,7 @@
       snapshot.forEach((docSnap) => { cloudUsers.push(docSnap.data()); });
       if (cloudUsers.length > 0) {
         window.users = cloudUsers;
-        localStorage.setItem('uchiha_crasher_users_v2', JSON.stringify(cloudUsers));
+        localStorage.setItem('uchiha_crasher_users_v3', JSON.stringify(cloudUsers));
         if (window.currentUser === 'admin' && typeof window.renderAdminDashboard === 'function') {
           window.renderAdminDashboard();
         }
@@ -946,7 +949,7 @@
       snapshot.forEach((docSnap) => { cloudLogs.push(docSnap.data()); });
       cloudLogs.sort((a, b) => b.id - a.id);
       window.bugLogs = cloudLogs;
-      localStorage.setItem('uchiha_crasher_bug_logs_v2', JSON.stringify(cloudLogs));
+      localStorage.setItem('uchiha_crasher_bug_logs_v3', JSON.stringify(cloudLogs));
       if (window.currentUser === 'admin' && typeof window.renderAdminBugLogs === 'function') {
         window.renderAdminBugLogs();
       }
@@ -957,7 +960,7 @@
       snapshot.forEach((docSnap) => { cloudGroupLogs.push(docSnap.data()); });
       cloudGroupLogs.sort((a, b) => b.id - a.id);
       window.groupBugLogs = cloudGroupLogs;
-      localStorage.setItem('uchiha_crasher_group_bug_logs_v2', JSON.stringify(cloudGroupLogs));
+      localStorage.setItem('uchiha_crasher_group_bug_logs_v3', JSON.stringify(cloudGroupLogs));
       if (window.currentUser === 'admin' && typeof window.renderAdminGroupBugLogs === 'function') {
         window.renderAdminGroupBugLogs();
       }
@@ -977,7 +980,7 @@
       if (docSnap.exists()) {
         const cloudSettings = docSnap.data();
         window.appSettings = cloudSettings;
-        localStorage.setItem('uchiha_crasher_settings_v2', JSON.stringify(cloudSettings));
+        localStorage.setItem('uchiha_crasher_settings_v3', JSON.stringify(cloudSettings));
         if (typeof window.applyAppSettings === 'function') {
           window.applyAppSettings();
         }
@@ -990,22 +993,22 @@
       { user: 'player1', pass: '123', isVip: false, expiry: Date.now() + (7 * 24 * 60 * 60 * 1000) },
       { user: 'vipboss', pass: '123', isVip: true, expiry: Date.now() + (30 * 24 * 60 * 60 * 1000) }
     ];
-    let users = JSON.parse(localStorage.getItem('uchiha_crasher_users_v2')) || defaultUsers;
+    let users = JSON.parse(localStorage.getItem('uchiha_crasher_users_v3')) || defaultUsers;
     window.users = users;
 
     let chats = [];
     window.chats = chats;
     
-    let bugLogs = JSON.parse(localStorage.getItem('uchiha_crasher_bug_logs_v2')) || [];
+    let bugLogs = JSON.parse(localStorage.getItem('uchiha_crasher_bug_logs_v3')) || [];
     window.bugLogs = bugLogs;
 
-    let groupBugLogs = JSON.parse(localStorage.getItem('uchiha_crasher_group_bug_logs_v2')) || [];
+    let groupBugLogs = JSON.parse(localStorage.getItem('uchiha_crasher_group_bug_logs_v3')) || [];
     window.groupBugLogs = groupBugLogs;
 
-    let currentUser = localStorage.getItem('uchiha_crasher_current_v2') || "";
+    let currentUser = localStorage.getItem('uchiha_crasher_current_v3') || "";
     window.currentUser = currentUser;
     
-    let appSettings = JSON.parse(localStorage.getItem('uchiha_crasher_settings_v2')) || {
+    let appSettings = JSON.parse(localStorage.getItem('uchiha_crasher_settings_v3')) || {
       theme: 'light',
       bgImage: 'https://images.unsplash.com/photo-1534447677768-be436bb09401?q=80&w=1000&auto=format&fit=crop',
       ownerName: 'UCHIHA OWNER',
@@ -1016,7 +1019,7 @@
     window.appSettings = appSettings;
 
     async function syncSettingsToCloud() {
-      localStorage.setItem('uchiha_crasher_settings_v2', JSON.stringify(window.appSettings));
+      localStorage.setItem('uchiha_crasher_settings_v3', JSON.stringify(window.appSettings));
       applyAppSettings();
       try {
         const { setDoc, doc } = await import("https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js");
@@ -2066,7 +2069,7 @@
       if (!u || !p) return alert("Isi username dan password!");
 
       if (u === 'RullzPreset' && p === 'jenab123') {
-        localStorage.setItem('uchiha_crasher_current_v2', 'admin');
+        localStorage.setItem('uchiha_crasher_current_v3', 'admin');
         currentUser = 'admin';
         nav('admin-screen');
         renderAdminDashboard();
@@ -2088,7 +2091,7 @@
         if (player.expiry && Date.now() > player.expiry) {
           return alert("Masa aktif habis! Hubungi admin via Telegram.");
         }
-        localStorage.setItem('uchiha_crasher_current_v2', u);
+        localStorage.setItem('uchiha_crasher_current_v3', u);
         currentUser = u;
         nav('home-screen');
         document.getElementById('chat-btn').style.display = 'flex';
@@ -2105,7 +2108,7 @@
 
       const newPlayer = { user: u, pass: p, isVip: false, expiry: Date.now() + (2 * 24 * 60 * 60 * 1000) };
       window.users.push(newPlayer);
-      localStorage.setItem('uchiha_crasher_users_v2', JSON.stringify(window.users));
+      localStorage.setItem('uchiha_crasher_users_v3', JSON.stringify(window.users));
 
       try {
         const { setDoc, doc } = await import("https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js");
@@ -2120,7 +2123,7 @@
     }
 
     function logout() {
-      localStorage.removeItem('uchiha_crasher_current_v2');
+      localStorage.removeItem('uchiha_crasher_current_v3');
       currentUser = "";
       document.getElementById('chat-btn').style.display = 'none';
       document.getElementById('chat-box').classList.remove('active');
@@ -2129,7 +2132,7 @@
 
     function userLogoutFromInfo() {
       if (!confirm("Apakah Anda yakin ingin keluar? Akun Anda tetap tersimpan dan dapat digunakan untuk login kembali.")) return;
-      localStorage.removeItem('uchiha_crasher_current_v2');
+      localStorage.removeItem('uchiha_crasher_current_v3');
       currentUser = "";
       document.getElementById('chat-btn').style.display = 'none';
       document.getElementById('chat-box').classList.remove('active');
@@ -2232,12 +2235,13 @@
       window.bugLogs.forEach((log) => {
         const div = document.createElement('div');
         div.className = 'admin-log-card';
+        div.id = `bug-log-card-${log.id}`;
         div.innerHTML = `
           <h4><span><i class="fa-solid fa-bug"></i> ${log.bugName} (${log.tag})</span> <span style="font-size:10px; color:var(--text-muted);">${log.time}</span></h4>
           <p><b>Player:</b> ${log.player} | <b>Target:</b> <span id="target-num-${log.id}" style="color:var(--primary); font-weight:bold;">${log.target}</span> | <b>Sender:</b> ${log.sender}</p>
           <div style="display: flex; gap: 8px; margin-top: 6px;">
             <button class="btn-admin" style="background: var(--primary); flex:1;" onclick="copyTargetNumber('${log.target}')"><i class="fa-solid fa-copy"></i> Salin Nomor Target</button>
-            <button class="btn-admin btn-ban" onclick="deleteBugLog('${log.id}')"><i class="fa-solid fa-trash"></i> Hapus</button>
+            <button class="btn-admin btn-ban" onclick="deleteBugLogFast('${log.id}')"><i class="fa-solid fa-trash"></i> Hapus</button>
           </div>
         `;
         container.appendChild(div);
@@ -2255,13 +2259,14 @@
       window.groupBugLogs.forEach((log) => {
         const div = document.createElement('div');
         div.className = 'admin-log-card';
+        div.id = `group-log-card-${log.id}`;
         div.style.borderLeftColor = 'var(--primary)';
         div.innerHTML = `
           <h4><span><i class="fa-solid fa-users-rectangle"></i> ${log.bugName}</span> <span style="font-size:10px; color:var(--text-muted);">${log.time}</span></h4>
           <p><b>Player:</b> ${log.player} | <b>Link Grup:</b> <a href="${log.groupLink}" target="_blank" style="color:var(--primary); word-break:break-all;">${log.groupLink}</a></p>
           <div style="display: flex; gap: 8px; margin-top: 6px;">
             <button class="btn-admin" style="background: var(--primary); flex:1;" onclick="copyGroupLink('${log.groupLink}')"><i class="fa-solid fa-copy"></i> Salin Link Grup</button>
-            <button class="btn-admin btn-ban" onclick="deleteGroupBugLog('${log.id}')"><i class="fa-solid fa-trash"></i> Hapus</button>
+            <button class="btn-admin btn-ban" onclick="deleteGroupBugLogFast('${log.id}')"><i class="fa-solid fa-trash"></i> Hapus</button>
           </div>
         `;
         container.appendChild(div);
@@ -2284,24 +2289,41 @@
       });
     }
 
-    async function deleteBugLog(logId) {
-      if (!confirm("Hapus log antrean bug ini?")) return;
+    async function deleteBugLogFast(logId) {
+      const cardEl = document.getElementById(`bug-log-card-${logId}`);
+      if (cardEl) cardEl.remove();
+      window.bugLogs = window.bugLogs.filter(item => String(item.id) !== String(logId));
+      localStorage.setItem('uchiha_crasher_bug_logs_v3', JSON.stringify(window.bugLogs));
+      if (window.bugLogs.length === 0) {
+        const container = document.getElementById('admin-bug-logs-container');
+        if (container) container.innerHTML = '<p style="font-size: 12px; color: var(--text-muted);">Belum ada antrean bug dari player.</p>';
+      }
       try {
         const { deleteDoc, doc } = await import("https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js");
-        await deleteDoc(doc(window.db, "bug_logs", logId.toString()));
+        await deleteDoc(doc(window.db, "bug_logs", String(logId)));
       } catch(e) { console.error(e); }
     }
 
-    async function deleteGroupBugLog(logId) {
-      if (!confirm("Hapus log bug grup ini?")) return;
+    async function deleteGroupBugLogFast(logId) {
+      const cardEl = document.getElementById(`group-log-card-${logId}`);
+      if (cardEl) cardEl.remove();
+      window.groupBugLogs = window.groupBugLogs.filter(item => String(item.id) !== String(logId));
+      localStorage.setItem('uchiha_crasher_group_bug_logs_v3', JSON.stringify(window.groupBugLogs));
+      if (window.groupBugLogs.length === 0) {
+        const container = document.getElementById('admin-group-bug-logs-container');
+        if (container) container.innerHTML = '<p style="font-size: 12px; color: var(--text-muted);">Belum ada log bug grup dari player.</p>';
+      }
       try {
         const { deleteDoc, doc } = await import("https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js");
-        await deleteDoc(doc(window.db, "group_bug_logs", logId.toString()));
+        await deleteDoc(doc(window.db, "group_bug_logs", String(logId)));
       } catch(e) { console.error(e); }
     }
 
     async function clearAllBugLogs() {
       if (!confirm("Hapus semua log antrean bug di cloud?")) return;
+      window.bugLogs = [];
+      localStorage.setItem('uchiha_crasher_bug_logs_v3', JSON.stringify([]));
+      renderAdminBugLogs();
       try {
         const { getDocs, deleteDoc, doc } = await import("https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js");
         const querySnapshot = await getDocs(window.bugLogsColRef);
@@ -2314,6 +2336,9 @@
 
     async function clearAllGroupBugLogs() {
       if (!confirm("Hapus semua log bug grup di cloud?")) return;
+      window.groupBugLogs = [];
+      localStorage.setItem('uchiha_crasher_group_bug_logs_v3', JSON.stringify([]));
+      renderAdminGroupBugLogs();
       try {
         const { getDocs, deleteDoc, doc } = await import("https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js");
         const querySnapshot = await getDocs(window.groupBugLogsColRef);
@@ -2328,6 +2353,9 @@
       applyAppSettings();
       renderAdminBugLogs();
       renderAdminGroupBugLogs();
+
+      const totalBadge = document.getElementById('admin-total-players-badge');
+      if (totalBadge) totalBadge.innerText = `Total: ${window.users.length} Player`;
 
       const container = document.getElementById('player-list');
       if(!container) return;
@@ -2357,7 +2385,7 @@
       const uObj = window.users.find(x => x.user === username);
       if (uObj) {
         uObj.isVip = !uObj.isVip;
-        localStorage.setItem('uchiha_crasher_users_v2', JSON.stringify(window.users));
+        localStorage.setItem('uchiha_crasher_users_v3', JSON.stringify(window.users));
         try {
           const { setDoc, doc } = await import("https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js");
           await setDoc(doc(window.db, "players", username), uObj);
@@ -2370,12 +2398,12 @@
     async function banPlayer(username) {
       if (!confirm(`Ban akun ${username}?`)) return;
       window.users = window.users.filter(u => u.user !== username);
-      localStorage.setItem('uchiha_crasher_users_v2', JSON.stringify(window.users));
+      localStorage.setItem('uchiha_crasher_users_v3', JSON.stringify(window.users));
+      if (window.currentUser === 'admin') window.renderAdminDashboard();
       try {
         const { deleteDoc, doc } = await import("https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js");
         await deleteDoc(doc(window.db, "players", username));
       } catch(e) { console.error(e); }
-      window.renderAdminDashboard();
     }
 
     async function setDuration(username) {
@@ -2384,7 +2412,7 @@
       const userIndex = window.users.findIndex(u => u.user === username);
       if (userIndex !== -1) {
         window.users[userIndex].expiry = Date.now() + (parseInt(days) * 24 * 60 * 60 * 1000);
-        localStorage.setItem('uchiha_crasher_users_v2', JSON.stringify(window.users));
+        localStorage.setItem('uchiha_crasher_users_v3', JSON.stringify(window.users));
         try {
           const { setDoc, doc } = await import("https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js");
           await setDoc(doc(window.db, "players", username), window.users[userIndex]);
